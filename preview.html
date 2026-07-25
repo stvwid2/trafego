@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Proposta comercial personalizada de gestão de tráfego pago." />
+  <title>Proposta de Gestão de Tráfego Pago</title>
+
+  <style>
+    :root {
+      --bg: #06111f;
+      --bg-soft: #0b1727;
+      --card: rgba(255,255,255,.055);
+      --card-strong: rgba(255,255,255,.085);
+      --line: rgba(255,255,255,.11);
+      --text: #f5f7fb;
+      --muted: #aeb8c8;
+      --blue: #2f7df6;
+      --blue-2: #68a5ff;
+      --green: #8df34f;
+      --green-2: #b9ff8f;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(0,0,0,.34);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(47,125,246,.19), transparent 30%),
+        radial-gradient(circle at 100% 15%, rgba(141,243,79,.09), transparent 25%),
+        linear-gradient(180deg, #06111f 0%, #081321 55%, #07101c 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a.button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .top-progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 3px;
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--green), var(--blue-2));
+      box-shadow: 0 0 18px rgba(141,243,79,.55);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6,17,31,.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #06111f;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      background: linear-gradient(135deg, var(--green), #ffffff);
+      box-shadow: 0 10px 30px rgba(141,243,79,.18);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: .95rem;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #c6ceda;
+      font-size: .9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      font-weight: 800;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #06111f;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      box-shadow: 0 16px 32px rgba(141,243,79,.16);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.055);
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .button-ghost {
+      color: #dce3ed;
+      background: transparent;
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 88px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: #dceeff;
+      background: rgba(47,125,246,.13);
+      border: 1px solid rgba(104,165,255,.2);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(141,243,79,.09);
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      line-height: .96;
+      letter-spacing: -.065em;
+      max-width: 950px;
+    }
+
+    h1 .accent {
+      display: block;
+      color: transparent;
+      background: linear-gradient(90deg, var(--white), var(--blue-2) 55%, var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-copy {
+      margin-top: 24px;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .meta-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: .94rem;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .proposal-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(141,243,79,.12), transparent 26%),
+        linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+    }
+
+    .proposal-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -100px;
+      bottom: -120px;
+      border-radius: 50%;
+      background: rgba(47,125,246,.18);
+      filter: blur(10px);
+    }
+
+    .proposal-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .proposal-topline small {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 800;
+      font-size: .7rem;
+    }
+
+    .proposal-topline strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.15rem;
+    }
+
+    .status {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(141,243,79,.1);
+      color: var(--green-2);
+      border: 1px solid rgba(141,243,79,.22);
+      font-size: .76rem;
+      font-weight: 800;
+    }
+
+    .funnel {
+      margin-top: 34px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      color: #dfe6ef;
+      font-size: .9rem;
+    }
+
+    .funnel-bar {
+      height: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .funnel-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(4,10,19,.48);
+      border: 1px solid rgba(255,255,255,.085);
+    }
+
+    .mini-card span {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 1.1rem;
+    }
+
+    .quote-box {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 18px;
+      border-left: 3px solid var(--green);
+      background: rgba(141,243,79,.05);
+      color: #e8f2df;
+      font-size: .92rem;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(150deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+      box-shadow: 0 18px 54px rgba(0,0,0,.18);
+    }
+
+    .scenario {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .scenario-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .scenario-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.075);
+    }
+
+    .scenario-icon {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(47,125,246,.15);
+      color: var(--blue-2);
+      font-weight: 900;
+    }
+
+    .scenario-item strong {
+      display: block;
+      font-size: .94rem;
+    }
+
+    .scenario-item span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 2px;
+    }
+
+    .recommendation {
+      padding: 28px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(141,243,79,.11), transparent 35%),
+        rgba(4,10,19,.45);
+      border: 1px solid rgba(141,243,79,.13);
+    }
+
+    .recommendation strong {
+      display: block;
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .recommendation p {
+      color: var(--muted);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .flow-card {
+      position: relative;
+      min-height: 180px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .flow-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -17px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .flow-number {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #06111f;
+      background: var(--green);
+      font-weight: 900;
+    }
+
+    .flow-card strong {
+      display: block;
+      margin-top: 18px;
+    }
+
+    .flow-card p {
+      color: var(--muted);
+      font-size: .84rem;
+      margin-top: 6px;
+    }
+
+    .highlight {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(47,125,246,.14), rgba(141,243,79,.08));
+      border: 1px solid rgba(104,165,255,.14);
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .timeline-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+
+    .timeline-card span {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: var(--blue-2);
+      background: rgba(47,125,246,.12);
+      font-weight: 900;
+    }
+
+    .timeline-card strong {
+      display: block;
+      margin-top: 15px;
+    }
+
+    .timeline-card p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(141,243,79,.24);
+    }
+
+    .service-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .responsibility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .responsibility-card {
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+
+    .responsibility-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 11px;
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 28px;
+      color: #d9e0ea;
+      font-size: .9rem;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .warning-list li::before {
+      content: "–";
+      color: var(--blue-2);
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .business-card {
+      min-height: 340px;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(47,125,246,.12), transparent 34%),
+        rgba(255,255,255,.04);
+    }
+
+    .business-card:nth-child(2) {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(141,243,79,.1), transparent 34%),
+        rgba(255,255,255,.04);
+    }
+
+    .business-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: 28px;
+      border: 1px solid rgba(141,243,79,.22);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(141,243,79,.13), transparent 34%),
+        linear-gradient(155deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+      box-shadow: var(--shadow);
+    }
+
+    .price-card.secondary {
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .price-label {
+      color: var(--muted);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-weight: 900;
+    }
+
+    .price {
+      margin-top: 14px;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .price small {
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .setup {
+      margin-top: 8px;
+      color: #d6dde7;
+    }
+
+    .price-card .check-list {
+      margin-top: 24px;
+    }
+
+    .price-note {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      color: #dce6f0;
+      background: rgba(47,125,246,.1);
+      border: 1px solid rgba(47,125,246,.16);
+      font-size: .86rem;
+    }
+
+    .conditions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .condition {
+      display: flex;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+
+    .condition b {
+      color: var(--green);
+    }
+
+    .condition span {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .pending-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pending-item {
+      padding: 16px;
+      border-radius: 16px;
+      color: #dfe6ef;
+      background: rgba(255,255,255,.035);
+      border: 1px dashed rgba(255,255,255,.16);
+      font-size: .88rem;
+    }
+
+    .pending-item::before {
+      content: "○";
+      color: var(--green);
+      margin-right: 8px;
+      font-weight: 900;
+    }
+
+    .next-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .next-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+
+    .next-card span {
+      color: var(--green);
+      font-weight: 900;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .next-card strong {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .next-card p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .cta {
+      padding: 42px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(47,125,246,.18), transparent 35%),
+        radial-gradient(circle at 90% 0%, rgba(141,243,79,.12), transparent 30%),
+        rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.13);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 18px auto 0;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .footer-inner strong {
+      color: var(--text);
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 99;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #06111f;
+      background: var(--green);
+      box-shadow: 0 14px 36px rgba(0,0,0,.3);
+      font-weight: 950;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links,
+      .nav-actions .button-ghost {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav.open .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 78px;
+        display: grid;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(6,17,31,.97);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-grid,
+      .section-head,
+      .scenario,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proposal-card {
+        min-height: auto;
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-card:not(:last-child)::after {
+        content: "↓";
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -20px;
+      }
+
+      .timeline,
+      .cards-3,
+      .pending-grid,
+      .next-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        padding-top: 58px;
+      }
+
+      h1 {
+        font-size: clamp(2.7rem, 16vw, 4.5rem);
+      }
+
+      .hero-meta,
+      .responsibility-grid,
+      .business-grid,
+      .conditions,
+      .timeline,
+      .cards-3,
+      .pending-grid,
+      .next-steps,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        gap: 14px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .proposal-card,
+      .price-card,
+      .cta,
+      .scenario {
+        padding: 22px;
+      }
+
+      .nav-actions .button-primary {
+        display: none;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --text: #121826;
+        --muted: #505968;
+        --line: #dfe5ec;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111827;
+      }
+
+      body::before,
+      .nav,
+      .floating-whatsapp,
+      .top-progress,
+      .hero-actions,
+      .cta-actions {
+        display: none !important;
+      }
+
+      section,
+      .hero {
+        padding: 26px 0;
+      }
+
+      .panel,
+      .service-card,
+      .timeline-card,
+      .responsibility-card,
+      .business-card,
+      .price-card,
+      .condition,
+      .pending-item,
+      .next-card,
+      .proposal-card,
+      .meta-card,
+      .flow-card,
+      .cta {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        border-color: #dfe5ec !important;
+        break-inside: avoid;
+      }
+
+      .proposal-card *,
+      .price-card *,
+      .business-card *,
+      .cta * {
+        color: #111827 !important;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        color: #111827;
+      }
+
+      h1 .accent {
+        color: #111827;
+        background: none;
+        -webkit-text-fill-color: #111827;
+      }
+
+      .print-only {
+        display: block;
+      }
+
+      footer {
+        color: #505968;
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-progress" id="topProgress"></div>
+
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <div class="brand-mark">LW</div>
+        <div class="brand-copy">
+          <strong id="providerName">Lucas | Gestão de Tráfego</strong>
+          <span>Proposta comercial personalizada</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#cenario">Cenário</a>
+        <a href="#processo">Processo</a>
+        <a href="#escopo">Escopo</a>
+        <a href="#requisitos-campanha">Requisitos</a>
+        <a href="#investimento">Investimento</a>
+        <a href="#proximos-passos">Próximos passos</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="button button-ghost" onclick="window.print()">Salvar em PDF</button>
+        <a class="button button-primary whatsapp-link" href="#" target="_blank" rel="noopener">Falar sobre a proposta</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            proposta comercial personalizada
+          </div>
+
+          <h1>
+            Gestão de tráfego para
+            <span class="accent">gerar novas oportunidades.</span>
+          </h1>
+
+          <p class="hero-copy">
+            Uma estrutura profissional para atrair pessoas interessadas, direcionar contatos para o atendimento
+            e transformar dados em decisões melhores para o negócio.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#investimento">Ver investimento</a>
+            <button class="button button-secondary" onclick="window.print()">Imprimir proposta</button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-card">
+              <strong id="clientName">Cliente em avaliação</strong>
+              <span>Proposta preparada para</span>
+            </div>
+            <div class="meta-card">
+              <strong id="proposalDate">24/07/2026</strong>
+              <span>Data da apresentação</span>
+            </div>
+            <div class="meta-card">
+              <strong id="proposalValidity">7 dias</strong>
+              <span>Validade da proposta</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="proposal-card reveal">
+          <div class="proposal-topline">
+            <div>
+              <small>Objetivo principal</small>
+              <strong>Gerar novos clientes</strong>
+            </div>
+            <div class="status">Planejamento inicial</div>
+          </div>
+
+          <div class="funnel">
+            <div class="funnel-row">
+              <span>Anúncios</span>
+              <div class="funnel-bar"><div class="funnel-fill" style="width: 100%"></div></div>
+              <strong>100%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>Interesse</span>
+              <div class="funnel-bar"><div class="funnel-fill" style="width: 76%"></div></div>
+              <strong>76%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>Contatos</span>
+              <div class="funnel-bar"><div class="funnel-fill" style="width: 52%"></div></div>
+              <strong>52%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>Atendimento</span>
+              <div class="funnel-bar"><div class="funnel-fill" style="width: 38%"></div></div>
+              <strong>38%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>Conversão</span>
+              <div class="funnel-bar"><div class="funnel-fill" style="width: 26%"></div></div>
+              <strong>26%</strong>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span>Estrutura inicial</span>
+              <strong>Diagnóstico + testes</strong>
+            </div>
+            <div class="mini-card">
+              <span>Canal de entrada</span>
+              <strong>WhatsApp ou Instagram</strong>
+            </div>
+            <div class="mini-card">
+              <span>Formato de trabalho</span>
+              <strong>Contrato profissional</strong>
+            </div>
+            <div class="mini-card">
+              <span>Documento fiscal</span>
+              <strong>NF disponível</strong>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            Os números acima são apenas ilustrativos. O desempenho real depende da oferta, do mercado,
+            do investimento, dos criativos e do atendimento realizado pela empresa.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="cenario">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Cenário inicial</div>
+            <h2>O que identificamos até aqui</h2>
+          </div>
+          <p>
+            A proposta parte de um cenário ainda em definição. Por isso, a primeira etapa será escolher
+            o negócio e a oferta que receberão a campanha inicial.
+          </p>
+        </div>
+
+        <div class="panel scenario reveal">
+          <div class="scenario-list">
+            <div class="scenario-item">
+              <div class="scenario-icon">1</div>
+              <div>
+                <strong>Dois negócios identificados</strong>
+                <span>Loja de roupas e barbearia.</span>
+              </div>
+            </div>
+
+            <div class="scenario-item">
+              <div class="scenario-icon">2</div>
+              <div>
+                <strong>Objetivo definido</strong>
+                <span>Gerar novos clientes e novas oportunidades comerciais.</span>
+              </div>
+            </div>
+
+            <div class="scenario-item">
+              <div class="scenario-icon">3</div>
+              <div>
+                <strong>Oferta ainda não definida</strong>
+                <span>Será necessário escolher o produto ou serviço principal da campanha.</span>
+              </div>
+            </div>
+
+            <div class="scenario-item">
+              <div class="scenario-icon">4</div>
+              <div>
+                <strong>Diagnóstico necessário</strong>
+                <span>Público, região, ticket médio, capacidade de atendimento e materiais disponíveis.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="recommendation">
+            <strong>Recomendação inicial</strong>
+            <p>
+              Começar por apenas um negócio. Dividir um orçamento pequeno entre a loja e a barbearia
+              reduz a velocidade dos testes e dificulta a leitura dos dados. Depois da validação,
+              a segunda operação poderá receber uma estratégia própria.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="papel-trafego">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Papel do tráfego pago</div>
+            <h2>Da atenção até a oportunidade comercial</h2>
+          </div>
+          <p>
+            O tráfego pago não substitui o processo comercial. Ele posiciona o negócio diante das pessoas certas
+            e cria oportunidades para o atendimento transformar interesse em venda ou agendamento.
+          </p>
+        </div>
+
+        <div class="flow reveal">
+          <div class="flow-card">
+            <div class="flow-number">1</div>
+            <strong>Anúncio</strong>
+            <p>A campanha apresenta o negócio para pessoas com potencial interesse.</p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-number">2</div>
+            <strong>Interesse</strong>
+            <p>A oferta, o criativo e a mensagem despertam atenção.</p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-number">3</div>
+            <strong>Contato</strong>
+            <p>O interessado é direcionado para WhatsApp, Instagram, site ou agenda.</p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-number">4</div>
+            <strong>Atendimento</strong>
+            <p>A empresa responde, conduz a conversa e trata as objeções.</p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-number">5</div>
+            <strong>Conversão</strong>
+            <p>A venda ou o agendamento acontece através do processo comercial.</p>
+          </div>
+        </div>
+
+        <div class="highlight reveal">
+          Meu trabalho será gerar demanda, estruturar campanhas e melhorar a qualidade das oportunidades.
+          O fechamento da venda será responsabilidade da equipe do cliente.
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Início da campanha</div>
+            <h2>O começo é uma fase de testes</h2>
+          </div>
+          <p>
+            Nenhuma campanha profissional começa com todas as respostas. O período inicial será usado
+            para testar públicos, anúncios, ofertas, regiões, imagens, vídeos e formas de abordagem.
+          </p>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-card">
+            <span>01</span>
+            <strong>Diagnóstico</strong>
+            <p>Análise do negócio, público, região, produto, serviço, diferenciais e objetivo.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span>02</span>
+            <strong>Definição da oferta</strong>
+            <p>Escolha do produto ou serviço usado para atrair os primeiros interessados.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span>03</span>
+            <strong>Estruturação</strong>
+            <p>Organização da conta, campanhas, orçamento, público e canal de atendimento.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span>04</span>
+            <strong>Testes</strong>
+            <p>Comparação entre criativos, textos, ofertas, públicos e segmentações.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span>05</span>
+            <strong>Análise</strong>
+            <p>Avaliação de custo, quantidade de contatos e qualidade dos leads recebidos.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span>06</span>
+            <strong>Otimização</strong>
+            <p>Ajustes feitos com base nos dados da campanha e no retorno comercial do cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="escopo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Escopo do serviço</div>
+            <h2>O que está incluído na gestão</h2>
+          </div>
+          <p>
+            A gestão cobre a estrutura estratégica e operacional das campanhas. Serviços fora desse escopo
+            poderão ser contratados separadamente.
+          </p>
+        </div>
+
+        <div class="cards-3 reveal">
+          <div class="service-card">
+            <strong>Planejamento inicial</strong>
+            <p>Diagnóstico, objetivo, oferta, público, região, investimento e canal de atendimento.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Configuração</strong>
+            <p>Organização da conta de anúncios, campanhas, públicos e estrutura básica de acompanhamento.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Campanhas</strong>
+            <p>Criação, publicação, segmentação e organização dos anúncios.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Textos dos anúncios</strong>
+            <p>Desenvolvimento das mensagens, chamadas e argumentos usados nas campanhas.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Orientação de criativos</strong>
+            <p>Direcionamento sobre fotos, vídeos, formatos e materiais necessários.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Testes</strong>
+            <p>Comparação entre públicos, criativos, ofertas e abordagens.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Monitoramento</strong>
+            <p>Acompanhamento do orçamento, entrega, custos e indicadores principais.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Otimizações</strong>
+            <p>Ajustes periódicos para melhorar a eficiência das campanhas.</p>
+          </div>
+
+          <div class="service-card">
+            <strong>Relatório e suporte</strong>
+            <p>Resumo de desempenho, alinhamentos e orientações durante o contrato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="responsabilidades">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Responsabilidades</div>
+            <h2>Campanha e atendimento precisam trabalhar juntos</h2>
+          </div>
+          <p>
+            Um anúncio pode gerar bons contatos e ainda assim produzir poucas vendas quando existe demora,
+            falta de acompanhamento ou pouca clareza na oferta.
+          </p>
+        </div>
+
+        <div class="responsibility-grid reveal">
+          <div class="responsibility-card">
+            <h3>Minha responsabilidade</h3>
+            <ul class="check-list">
+              <li>Planejar a estratégia da campanha.</li>
+              <li>Criar e configurar os anúncios.</li>
+              <li>Testar públicos, criativos e ofertas.</li>
+              <li>Monitorar custos e desempenho.</li>
+              <li>Realizar otimizações periódicas.</li>
+              <li>Analisar os principais indicadores.</li>
+              <li>Orientar sobre materiais e melhorias.</li>
+              <li>Apresentar relatórios e dificuldades identificadas.</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Responsabilidade do cliente</h3>
+            <ul class="check-list">
+              <li>Definir o negócio e a oferta principal.</li>
+              <li>Informar preços, condições, estoque e agenda.</li>
+              <li>Disponibilizar fotos e vídeos reais.</li>
+              <li>Responder rapidamente os contatos.</li>
+              <li>Fazer acompanhamento dos interessados.</li>
+              <li>Informar vendas, agendamentos e objeções.</li>
+              <li>Compartilhar dificuldades do atendimento.</li>
+              <li>Manter o pagamento da mídia ativo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight reveal">
+          Sem o retorno comercial do cliente, será possível analisar a campanha, mas não será possível medir com precisão
+          quantos contatos se transformaram em vendas ou agendamentos.
+        </div>
+      </div>
+    </section>
+
+    <section id="possibilidades">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Possibilidades estratégicas</div>
+            <h2>Duas operações, estratégias diferentes</h2>
+          </div>
+          <p>
+            Loja de roupas e barbearia possuem públicos, ofertas, formas de atendimento e objetivos distintos.
+            Cada uma deve receber uma campanha própria.
+          </p>
+        </div>
+
+        <div class="business-grid reveal">
+          <div class="business-card">
+            <h3>Loja de roupas</h3>
+            <ul class="check-list">
+              <li>Divulgação de produtos específicos.</li>
+              <li>Novidades, coleções e ofertas pontuais.</li>
+              <li>Campanhas para WhatsApp ou catálogo.</li>
+              <li>Remarketing para pessoas que interagiram.</li>
+              <li>Campanhas locais próximas à loja.</li>
+              <li>Vídeos mostrando detalhes e combinações.</li>
+              <li>Ações para datas comerciais.</li>
+            </ul>
+          </div>
+
+          <div class="business-card">
+            <h3>Barbearia</h3>
+            <ul class="check-list">
+              <li>Geração de novos agendamentos.</li>
+              <li>Divulgação de corte, barba e combos.</li>
+              <li>Ofertas para primeira visita.</li>
+              <li>Campanhas para preencher horários ociosos.</li>
+              <li>Segmentação por região próxima.</li>
+              <li>Vídeos de transformação e resultado.</li>
+              <li>Direcionamento para WhatsApp ou agenda.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight reveal">
+          A estratégia final será definida somente depois da escolha do negócio e do produto ou serviço que será anunciado primeiro.
+        </div>
+      </div>
+    </section>
+
+    <section id="nao-incluso">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Limites do serviço</div>
+            <h2>O que não está incluído</h2>
+          </div>
+          <p>
+            A clareza de escopo evita expectativas incorretas e mantém a prestação do serviço organizada.
+          </p>
+        </div>
+
+        <div class="responsibility-card reveal">
+          <ul class="check-list warning-list">
+            <li>Atendimento diário dos leads.</li>
+            <li>Respostas e negociações pelo WhatsApp.</li>
+            <li>Fechamento das vendas.</li>
+            <li>Gestão completa das redes sociais.</li>
+            <li>Produção profissional presencial de fotos e vídeos.</li>
+            <li>Criação de site ou loja virtual.</li>
+            <li>Desenvolvimento completo de identidade visual.</li>
+            <li>Investimento financeiro utilizado nos anúncios.</li>
+            <li>Garantia de quantidade específica de vendas.</li>
+            <li>Garantia de faturamento.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="requisitos-campanha">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Preparação da campanha</div>
+            <h2>O que vou precisar para começar</h2>
+          </div>
+          <p>
+            A campanha será estruturada após o recebimento das informações, acessos e materiais necessários.
+            Quanto mais completo estiver esse processo, mais rápido será possível iniciar os testes.
+          </p>
+        </div>
+
+        <div class="responsibility-grid reveal">
+          <div class="responsibility-card">
+            <h3>Informações do negócio</h3>
+            <ul class="check-list">
+              <li>Definição do negócio que será anunciado primeiro.</li>
+              <li>Produto ou serviço principal da campanha.</li>
+              <li>Preços, condições de pagamento e promoções disponíveis.</li>
+              <li>Cidade, bairros ou região que deverão ser atendidos.</li>
+              <li>Horário de funcionamento e capacidade de atendimento.</li>
+              <li>Principais diferenciais em relação aos concorrentes.</li>
+              <li>Ticket médio e margem aproximada.</li>
+              <li>Principais dúvidas e objeções dos clientes atuais.</li>
+            </ul>
+          </div>
+
+          <div class="responsibility-card">
+            <h3>Acessos e materiais</h3>
+            <ul class="check-list">
+              <li>Acesso à página do Facebook e ao Instagram comercial.</li>
+              <li>Acesso ou autorização para a conta de anúncios.</li>
+              <li>Forma de pagamento cadastrada diretamente na plataforma.</li>
+              <li>Número de WhatsApp que receberá os contatos.</li>
+              <li>Fotos e vídeos reais dos produtos, serviços ou estabelecimento.</li>
+              <li>Logotipo e identidade visual disponíveis.</li>
+              <li>Catálogo, site, localização ou sistema de agendamento, quando houver.</li>
+              <li>Responsável definido para responder e acompanhar os leads.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight reveal">
+          Durante a campanha, o cliente deverá informar quantos contatos chegaram, quais eram qualificados,
+          quantas vendas ou agendamentos aconteceram e quais dificuldades apareceram no atendimento.
+        </div>
+      </div>
+    </section>
+
+
+    <section id="investimento">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Investimento</div>
+            <h2>Quanto será pago e quanto será investido</h2>
+          </div>
+          <p>
+            O pagamento do meu serviço é separado da verba utilizada nos anúncios.
+            A gestão é paga diretamente a mim, enquanto a mídia é paga pelo cliente à plataforma.
+          </p>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <div class="price-card">
+            <div class="price-label">Valor do meu serviço</div>
+            <div class="price">R$ 900 <small>/ mês</small></div>
+            <div class="setup">Configuração inicial: <strong>R$ 400,00</strong></div>
+
+            <ul class="check-list">
+              <li>Planejamento e diagnóstico.</li>
+              <li>Configuração da estrutura.</li>
+              <li>Criação e gestão das campanhas.</li>
+              <li>Monitoramento e otimizações.</li>
+              <li>Relatório e suporte.</li>
+              <li>Contrato profissional.</li>
+              <li>Possibilidade de emissão de nota fiscal.</li>
+            </ul>
+
+            <div class="price-note">
+              <strong>Primeiro pagamento para iniciar:</strong><br>
+              R$ 1.300,00, sendo R$ 400,00 da configuração inicial + R$ 900,00 da primeira mensalidade.
+            </div>
+          </div>
+
+          <div class="price-card secondary">
+            <div class="price-label">Verba estimada para os anúncios</div>
+            <div class="price">R$ 900 <small>/ mês</small></div>
+            <div class="setup">Estimativa: <strong>R$ 30,00 por dia</strong></div>
+
+            <ul class="check-list">
+              <li>Valor pago diretamente à plataforma de anúncios.</li>
+              <li>Não está incluído na mensalidade da gestão.</li>
+              <li>Será usado para testar públicos, criativos e ofertas.</li>
+              <li>Poderá ser ajustado após a análise dos resultados.</li>
+              <li>Recomendado inicialmente para apenas um negócio.</li>
+            </ul>
+
+            <div class="price-note">
+              <strong>Estimativa total do primeiro mês:</strong><br>
+              R$ 2.200,00, sendo R$ 1.300,00 do serviço inicial + R$ 900,00 de verba para anúncios.
+              <br><br>
+              <strong>Estimativa mensal após a configuração:</strong><br>
+              R$ 1.800,00, sendo R$ 900,00 de gestão + R$ 900,00 de mídia.
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight reveal">
+          <strong>Resumo financeiro:</strong>
+          o cliente pagará R$ 400,00 de configuração inicial e R$ 900,00 por mês pela gestão.
+          Além disso, deverá reservar aproximadamente R$ 900,00 por mês para os anúncios.
+          O primeiro mês terá investimento estimado de R$ 2.200,00. Nos meses seguintes, a estimativa será de R$ 1.800,00.
+        </div>
+      </div>
+    </section>
+
+<section id="condicoes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Condições comerciais</div>
+            <h2>Prestação profissional e transparente</h2>
+          </div>
+          <p>
+            Todo o serviço será formalizado para proteger as duas partes e definir claramente entregas, prazos e responsabilidades.
+          </p>
+        </div>
+
+        <div class="conditions reveal">
+          <div class="condition"><b>01</b><span>Serviço realizado mediante contrato.</span></div>
+          <div class="condition"><b>02</b><span>Período inicial recomendado de três meses.</span></div>
+          <div class="condition"><b>03</b><span>Configuração paga antes do início.</span></div>
+          <div class="condition"><b>04</b><span>Mensalidade com vencimento definido em contrato.</span></div>
+          <div class="condition"><b>05</b><span>Investimento da mídia pago diretamente à plataforma.</span></div>
+          <div class="condition"><b>06</b><span>Possibilidade de emissão de nota fiscal.</span></div>
+          <div class="condition"><b>07</b><span>Alterações de escopo poderão gerar novo orçamento.</span></div>
+          <div class="condition"><b>08</b><span>Não existe garantia de faturamento ou quantidade específica de vendas.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pendencias">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Diagnóstico</div>
+            <h2>O que precisamos definir antes de começar</h2>
+          </div>
+          <p>
+            Essas respostas permitem criar uma campanha mais objetiva e alinhada à realidade do negócio.
+          </p>
+        </div>
+
+        <div class="pending-grid reveal">
+          <div class="pending-item">Qual negócio será anunciado primeiro?</div>
+          <div class="pending-item">Qual produto ou serviço será divulgado?</div>
+          <div class="pending-item">Qual é o principal diferencial?</div>
+          <div class="pending-item">Qual cidade e região serão atendidas?</div>
+          <div class="pending-item">Qual é o ticket médio?</div>
+          <div class="pending-item">Qual é a margem aproximada?</div>
+          <div class="pending-item">Quem responderá os contatos?</div>
+          <div class="pending-item">Qual é o tempo médio de resposta?</div>
+          <div class="pending-item">Qual valor será investido em mídia?</div>
+          <div class="pending-item">Existem fotos e vídeos próprios?</div>
+          <div class="pending-item">Existe catálogo, site ou agenda?</div>
+          <div class="pending-item">Já foram realizados anúncios antes?</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proximos-passos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Próximos passos</div>
+            <h2>Como avançamos</h2>
+          </div>
+          <p>
+            A aprovação da proposta inicia a fase de diagnóstico, formalização e preparação da campanha.
+          </p>
+        </div>
+
+        <div class="next-steps reveal">
+          <div class="next-card">
+            <span>Etapa 1</span>
+            <strong>Aprovação</strong>
+            <p>Análise dos valores, condições e escopo do serviço.</p>
+          </div>
+
+          <div class="next-card">
+            <span>Etapa 2</span>
+            <strong>Diagnóstico</strong>
+            <p>Definição do negócio, público, oferta e objetivo inicial.</p>
+          </div>
+
+          <div class="next-card">
+            <span>Etapa 3</span>
+            <strong>Contrato e pagamento</strong>
+            <p>Formalização do serviço e pagamento da configuração.</p>
+          </div>
+
+          <div class="next-card">
+            <span>Etapa 4</span>
+            <strong>Estruturação</strong>
+            <p>Organização dos acessos, materiais e primeiras campanhas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta reveal">
+          <div class="section-kicker">Decisão</div>
+          <h2>Vamos estruturar a primeira campanha?</h2>
+          <p>
+            O próximo passo é definir qual negócio será anunciado e qual produto ou serviço será utilizado na campanha inicial.
+          </p>
+
+          <div class="cta-actions">
+            <a class="button button-primary whatsapp-approve" href="#" target="_blank" rel="noopener">Aprovar proposta</a>
+            <a class="button button-secondary whatsapp-adjust" href="#" target="_blank" rel="noopener">Solicitar ajustes</a>
+            <button class="button button-ghost" onclick="window.print()">Salvar em PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerProvider">Lucas | Gestão de Tráfego</strong><br />
+        <span id="footerContact">WhatsApp: (31) 99999-9999</span>
+      </div>
+
+      <div>
+        Proposta emitida em <span id="footerDate">24/07/2026</span> · Validade: <span id="footerValidity">7 dias</span><br />
+        Tráfego pago gera oportunidades. Estratégia, oferta e atendimento transformam oportunidades em resultados.
+      </div>
+    </div>
+  </footer>
+
+  <button class="floating-whatsapp whatsapp-link" aria-label="Falar no WhatsApp">WA</button>
+
+  <script>
+    /*
+      PERSONALIZAÇÃO RÁPIDA
+      Altere somente os dados abaixo.
+    */
+    const CONFIG = {
+      providerName: "Lucas | Gestão de Tráfego",
+      clientName: "Cliente em avaliação",
+      proposalDate: "24/07/2026",
+      proposalValidity: "7 dias",
+      whatsappNumber: "5531999999999",
+      whatsappDisplay: "(31) 99999-9999"
+    };
+
+    const messages = {
+      general: "Olá! Analisei a proposta de gestão de tráfego pago e gostaria de conversar sobre os próximos passos.",
+      approve: "Olá! Analisei a proposta de gestão de tráfego pago e gostaria de avançar para a etapa de diagnóstico e contrato.",
+      adjust: "Olá! Analisei a proposta e gostaria de conversar sobre alguns ajustes antes de avançarmos."
+    };
+
+    const waLink = (message) =>
+      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    document.getElementById("providerName").textContent = CONFIG.providerName;
+    document.getElementById("footerProvider").textContent = CONFIG.providerName;
+    document.getElementById("clientName").textContent = CONFIG.clientName;
+    document.getElementById("proposalDate").textContent = CONFIG.proposalDate;
+    document.getElementById("proposalValidity").textContent = CONFIG.proposalValidity;
+    document.getElementById("footerDate").textContent = CONFIG.proposalDate;
+    document.getElementById("footerValidity").textContent = CONFIG.proposalValidity;
+    document.getElementById("footerContact").textContent = `WhatsApp: ${CONFIG.whatsappDisplay}`;
+
+    document.querySelectorAll(".whatsapp-link").forEach(link => {
+      link.href = waLink(messages.general);
+    });
+
+    document.querySelectorAll(".whatsapp-approve").forEach(link => {
+      link.href = waLink(messages.approve);
+    });
+
+    document.querySelectorAll(".whatsapp-adjust").forEach(link => {
+      link.href = waLink(messages.adjust);
+    });
+
+    const progress = document.getElementById("topProgress");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+      progress.style.width = `${percent}%`;
+    });
+
+    const nav = document.getElementById("nav");
+    const menuToggle = document.getElementById("menuToggle");
+    menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => nav.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
